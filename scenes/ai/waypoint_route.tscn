@@ -1,0 +1,172 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/ai/waypoint_route.gd" id="1_route"]
+
+[sub_resource type="StandardMaterial3D" id="WaypointMaterial"]
+albedo_color = Color(1, 0.76, 0.22, 1)
+emission_enabled = true
+emission = Color(0.42, 0.2, 0.025, 1)
+
+[sub_resource type="SphereMesh" id="WaypointMesh"]
+radius = 0.24
+height = 0.48
+radial_segments = 8
+rings = 4
+
+[node name="Waypoints" type="Node3D"]
+script = ExtResource("1_route")
+closed_loop = true
+
+[node name="Waypoint00" type="Marker3D" parent="."]
+position = Vector3(-10, 0.35, 5)
+
+[node name="Visual" type="MeshInstance3D" parent="Waypoint00"]
+mesh = SubResource("WaypointMesh")
+surface_material_override/0 = SubResource("WaypointMaterial")
+
+[node name="Waypoint01" type="Marker3D" parent="."]
+position = Vector3(-10, 0.35, -5)
+
+[node name="Visual" type="MeshInstance3D" parent="Waypoint01"]
+mesh = SubResource("WaypointMesh")
+surface_material_override/0 = SubResource("WaypointMaterial")
+
+[node name="Waypoint02" type="Marker3D" parent="."]
+position = Vector3(-10, 0.35, -15)
+
+[node name="Visual" type="MeshInstance3D" parent="Waypoint02"]
+mesh = SubResource("WaypointMesh")
+surface_material_override/0 = SubResource("WaypointMaterial")
+
+[node name="Waypoint03" type="Marker3D" parent="."]
+position = Vector3(-9.24, 0.35, -18.83)
+
+[node name="Visual" type="MeshInstance3D" parent="Waypoint03"]
+mesh = SubResource("WaypointMesh")
+surface_material_override/0 = SubResource("WaypointMaterial")
+
+[node name="Waypoint04" type="Marker3D" parent="."]
+position = Vector3(-7.07, 0.35, -22.07)
+
+[node name="Visual" type="MeshInstance3D" parent="Waypoint04"]
+mesh = SubResource("WaypointMesh")
+surface_material_override/0 = SubResource("WaypointMaterial")
+
+[node name="Waypoint05" type="Marker3D" parent="."]
+position = Vector3(-3.83, 0.35, -24.24)
+
+[node name="Visual" type="MeshInstance3D" parent="Waypoint05"]
+mesh = SubResource("WaypointMesh")
+surface_material_override/0 = SubResource("WaypointMaterial")
+
+[node name="Waypoint06" type="Marker3D" parent="."]
+position = Vector3(0, 0.35, -25)
+
+[node name="Visual" type="MeshInstance3D" parent="Waypoint06"]
+mesh = SubResource("WaypointMesh")
+surface_material_override/0 = SubResource("WaypointMaterial")
+
+[node name="Waypoint07" type="Marker3D" parent="."]
+position = Vector3(3.83, 0.35, -24.24)
+
+[node name="Visual" type="MeshInstance3D" parent="Waypoint07"]
+mesh = SubResource("WaypointMesh")
+surface_material_override/0 = SubResource("WaypointMaterial")
+
+[node name="Waypoint08" type="Marker3D" parent="."]
+position = Vector3(7.07, 0.35, -22.07)
+
+[node name="Visual" type="MeshInstance3D" parent="Waypoint08"]
+mesh = SubResource("WaypointMesh")
+surface_material_override/0 = SubResource("WaypointMaterial")
+
+[node name="Waypoint09" type="Marker3D" parent="."]
+position = Vector3(9.24, 0.35, -18.83)
+
+[node name="Visual" type="MeshInstance3D" parent="Waypoint09"]
+mesh = SubResource("WaypointMesh")
+surface_material_override/0 = SubResource("WaypointMaterial")
+
+[node name="Waypoint10" type="Marker3D" parent="."]
+position = Vector3(10, 0.35, -15)
+
+[node name="Visual" type="MeshInstance3D" parent="Waypoint10"]
+mesh = SubResource("WaypointMesh")
+surface_material_override/0 = SubResource("WaypointMaterial")
+
+[node name="Waypoint11" type="Marker3D" parent="."]
+position = Vector3(10, 0.35, -5)
+
+[node name="Visual" type="MeshInstance3D" parent="Waypoint11"]
+mesh = SubResource("WaypointMesh")
+surface_material_override/0 = SubResource("WaypointMaterial")
+
+[node name="Waypoint12" type="Marker3D" parent="."]
+position = Vector3(10, 0.35, 5)
+
+[node name="Visual" type="MeshInstance3D" parent="Waypoint12"]
+mesh = SubResource("WaypointMesh")
+surface_material_override/0 = SubResource("WaypointMaterial")
+
+[node name="Waypoint13" type="Marker3D" parent="."]
+position = Vector3(10, 0.35, 15)
+
+[node name="Visual" type="MeshInstance3D" parent="Waypoint13"]
+mesh = SubResource("WaypointMesh")
+surface_material_override/0 = SubResource("WaypointMaterial")
+
+[node name="Waypoint14" type="Marker3D" parent="."]
+position = Vector3(9.24, 0.35, 18.83)
+
+[node name="Visual" type="MeshInstance3D" parent="Waypoint14"]
+mesh = SubResource("WaypointMesh")
+surface_material_override/0 = SubResource("WaypointMaterial")
+
+[node name="Waypoint15" type="Marker3D" parent="."]
+position = Vector3(7.07, 0.35, 22.07)
+
+[node name="Visual" type="MeshInstance3D" parent="Waypoint15"]
+mesh = SubResource("WaypointMesh")
+surface_material_override/0 = SubResource("WaypointMaterial")
+
+[node name="Waypoint16" type="Marker3D" parent="."]
+position = Vector3(3.83, 0.35, 24.24)
+
+[node name="Visual" type="MeshInstance3D" parent="Waypoint16"]
+mesh = SubResource("WaypointMesh")
+surface_material_override/0 = SubResource("WaypointMaterial")
+
+[node name="Waypoint17" type="Marker3D" parent="."]
+position = Vector3(0, 0.35, 25)
+
+[node name="Visual" type="MeshInstance3D" parent="Waypoint17"]
+mesh = SubResource("WaypointMesh")
+surface_material_override/0 = SubResource("WaypointMaterial")
+
+[node name="Waypoint18" type="Marker3D" parent="."]
+position = Vector3(-3.83, 0.35, 24.24)
+
+[node name="Visual" type="MeshInstance3D" parent="Waypoint18"]
+mesh = SubResource("WaypointMesh")
+surface_material_override/0 = SubResource("WaypointMaterial")
+
+[node name="Waypoint19" type="Marker3D" parent="."]
+position = Vector3(-7.07, 0.35, 22.07)
+
+[node name="Visual" type="MeshInstance3D" parent="Waypoint19"]
+mesh = SubResource("WaypointMesh")
+surface_material_override/0 = SubResource("WaypointMaterial")
+
+[node name="Waypoint20" type="Marker3D" parent="."]
+position = Vector3(-9.24, 0.35, 18.83)
+
+[node name="Visual" type="MeshInstance3D" parent="Waypoint20"]
+mesh = SubResource("WaypointMesh")
+surface_material_override/0 = SubResource("WaypointMaterial")
+
+[node name="Waypoint21" type="Marker3D" parent="."]
+position = Vector3(-10, 0.35, 15)
+
+[node name="Visual" type="MeshInstance3D" parent="Waypoint21"]
+mesh = SubResource("WaypointMesh")
+surface_material_override/0 = SubResource("WaypointMaterial")

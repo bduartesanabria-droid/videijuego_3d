@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="RivalProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/vehicles/rival_profile.gd" id="1_profile"]
+
+[resource]
+script = ExtResource("1_profile")
+rival_name = "Equilibrado"
+max_speed = 22.0
+cruise_speed = 15.0
+corner_speed = 8.0
+corner_slowdown = 0.8
+acceleration_gain = 0.25
+braking_gain = 0.35
+steering_gain = 1.0
+waypoint_radius = 2.5
+lane_offset = -2.0
+obstacle_lookahead = 10.0
+obstacle_steering = 0.85
+obstacle_speed = 6.0
+stuck_timeout = 2.2
+recovery_reverse_duration = 0.9
+max_recovery_attempts = 2
+paint_color = Color(0.1, 0.48, 0.88, 1)

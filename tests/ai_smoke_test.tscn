@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://tests/ai_smoke_test.gd" id="1_test"]
+[ext_resource type="PackedScene" path="res://scenes/ai/ai_test_track.tscn" id="2_track"]
+
+[node name="AISmokeTest" type="Node"]
+script = ExtResource("1_test")
+
+[node name="AITestTrack" parent="." instance=ExtResource("2_track")]

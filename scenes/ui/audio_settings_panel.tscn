@@ -1,0 +1,83 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/audio_settings_panel.gd" id="1_panel"]
+
+[sub_resource type="StyleBoxFlat" id="AudioPanelStyle"]
+bg_color = Color(0.035, 0.055, 0.095, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.98, 0.45, 0.12, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+
+[node name="AudioSettingsPanel" type="CanvasLayer"]
+process_mode = 3
+layer = 12
+script = ExtResource("1_panel")
+
+[node name="Root" type="Control" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ToggleButton" type="Button" parent="Root"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -158.0
+offset_top = 18.0
+offset_right = -18.0
+offset_bottom = 56.0
+text = "AUDIO (M)"
+
+[node name="SettingsPanel" type="PanelContainer" parent="Root"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -292.0
+offset_top = 64.0
+offset_right = -18.0
+offset_bottom = 252.0
+visible = false
+theme_override_styles/panel = SubResource("AudioPanelStyle")
+
+[node name="Rows" type="VBoxContainer" parent="Root/SettingsPanel"]
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="Root/SettingsPanel/Rows"]
+theme_override_colors/font_color = Color(1, 0.84, 0.35, 1)
+theme_override_font_sizes/font_size = 18
+text = "VOLUMEN"
+
+[node name="MusicLabel" type="Label" parent="Root/SettingsPanel/Rows"]
+text = "MÚSICA"
+
+[node name="MusicSlider" type="HSlider" parent="Root/SettingsPanel/Rows"]
+custom_minimum_size = Vector2(220, 22)
+min_value = 0.0
+max_value = 1.0
+step = 0.01
+
+[node name="SFXLabel" type="Label" parent="Root/SettingsPanel/Rows"]
+text = "EFECTOS"
+
+[node name="SFXSlider" type="HSlider" parent="Root/SettingsPanel/Rows"]
+custom_minimum_size = Vector2(220, 22)
+min_value = 0.0
+max_value = 1.0
+step = 0.01
+
+[node name="MuteButton" type="Button" parent="Root/SettingsPanel/Rows"]
+toggle_mode = true
+text = "SILENCIO: NO"

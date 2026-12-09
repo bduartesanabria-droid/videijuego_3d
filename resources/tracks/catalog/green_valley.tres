@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="TrackDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/tracks/track_definition.gd" id="1_track"]
+
+[resource]
+script = ExtResource("1_track")
+id = "green_valley"
+display_name = "GREEN VALLEY"
+subtitle = "BOSQUE LOW POLY · CIRCUITO ABIERTO"
+description = "Trazado rápido entre bosques, montañas y chicanas fluidas. Ideal para dominar la trazada, recoger los 30 orbes dorados y competir contra cinco rivales IA."
+difficulty = "Fácil"
+approx_distance = "~1.1 km / vuelta"
+laps = 3
+is_available = true
+scene_path = "res://scenes/racing/green_valley.tscn"
+accent_color = Color(0.18, 0.88, 0.52, 1)
+secondary_color = Color(0.08, 0.24, 0.18, 1)
+environment_summary = "Bosques, vegetación, montañas y curvas amplias."
+features = PackedStringArray("33 waypoints suavizados (22 m de anchura)", "30 orbes dorados coleccionables (58 monedas)", "5 rivales IA, boxes, chicanas y señalización")
+preview_style = "green_valley"
+sort_order = 1

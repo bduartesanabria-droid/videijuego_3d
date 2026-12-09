@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ai/rival_driver.gd" id="1_driver"]
+[ext_resource type="PackedScene" path="res://scenes/vehicles/player_car.tscn" id="2_car"]
+
+[node name="RivalVehicle" type="Node3D"]
+script = ExtResource("1_driver")
+route_path = NodePath("../Waypoints")
+car_path = NodePath("Car")
+
+[node name="Car" parent="." instance=ExtResource("2_car")]
+player_input_enabled = false

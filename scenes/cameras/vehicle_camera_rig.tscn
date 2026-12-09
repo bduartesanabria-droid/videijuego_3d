@@ -1,0 +1,12 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/cameras/vehicle_camera_rig.gd" id="1_camera_rig"]
+
+[node name="VehicleCameraRig" type="Node3D"]
+script = ExtResource("1_camera_rig")
+
+[node name="ThirdPersonCamera" type="Camera3D" parent="."]
+current = false
+
+[node name="FirstPersonCamera" type="Camera3D" parent="."]
+current = false

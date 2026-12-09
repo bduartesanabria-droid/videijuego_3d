@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="RivalProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/vehicles/rival_profile.gd" id="1_profile"]
+
+[resource]
+script = ExtResource("1_profile")
+rival_name = "Agresivo"
+max_speed = 23.0
+cruise_speed = 16.0
+corner_speed = 8.0
+corner_slowdown = 0.85
+acceleration_gain = 0.4
+braking_gain = 0.45
+steering_gain = 1.0
+waypoint_radius = 2.5
+lane_offset = 2.0
+obstacle_lookahead = 10.0
+obstacle_steering = 0.75
+obstacle_speed = 5.0
+stuck_timeout = 2.4
+recovery_reverse_duration = 0.8
+max_recovery_attempts = 2
+paint_color = Color(0.98, 0.36, 0.06, 1)

@@ -1,0 +1,76 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/racing/coin_pickup.gd" id="1_coin"]
+
+[sub_resource type="SphereShape3D" id="PickupShape"]
+radius = 1.1
+
+[sub_resource type="CylinderMesh" id="CoinBodyMesh"]
+top_radius = 0.72
+bottom_radius = 0.72
+height = 0.16
+radial_segments = 12
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="CoinBodyMaterial"]
+albedo_color = Color(0.92, 0.52, 0.045, 1)
+metallic = 0.82
+roughness = 0.25
+
+[sub_resource type="CylinderMesh" id="CoinFaceMesh"]
+top_radius = 0.52
+bottom_radius = 0.52
+height = 0.035
+radial_segments = 12
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="CoinFaceMaterial"]
+albedo_color = Color(1, 0.78, 0.16, 1)
+metallic = 0.76
+roughness = 0.3
+
+[sub_resource type="TorusMesh" id="CoinRingMesh"]
+inner_radius = 0.37
+outer_radius = 0.44
+rings = 12
+ring_segments = 6
+
+[sub_resource type="StandardMaterial3D" id="CoinRingMaterial"]
+albedo_color = Color(0.78, 0.36, 0.025, 1)
+metallic = 0.68
+roughness = 0.34
+
+[node name="CoinPickup" type="Area3D"]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("1_coin")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("PickupShape")
+
+[node name="VisualPivot" type="Node3D" parent="."]
+scale = Vector3(0.72, 0.72, 0.72)
+
+[node name="CoinBody" type="MeshInstance3D" parent="VisualPivot"]
+rotation = Vector3(1.5707964, 0, 0)
+mesh = SubResource("CoinBodyMesh")
+surface_material_override/0 = SubResource("CoinBodyMaterial")
+
+[node name="CoinFaceFront" type="MeshInstance3D" parent="VisualPivot"]
+position = Vector3(0, 0, 0.1)
+rotation = Vector3(1.5707964, 0, 0)
+mesh = SubResource("CoinFaceMesh")
+surface_material_override/0 = SubResource("CoinFaceMaterial")
+
+[node name="CoinFaceBack" type="MeshInstance3D" parent="VisualPivot"]
+position = Vector3(0, 0, -0.1)
+rotation = Vector3(1.5707964, 0, 0)
+mesh = SubResource("CoinFaceMesh")
+surface_material_override/0 = SubResource("CoinFaceMaterial")
+
+[node name="CoinRing" type="MeshInstance3D" parent="VisualPivot"]
+position = Vector3(0, 0, 0.125)
+rotation = Vector3(1.5707964, 0, 0)
+mesh = SubResource("CoinRingMesh")
+surface_material_override/0 = SubResource("CoinRingMaterial")

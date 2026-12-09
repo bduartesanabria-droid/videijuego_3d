@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="RivalProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/vehicles/rival_profile.gd" id="1_profile"]
+
+[resource]
+script = ExtResource("1_profile")
+rival_name = "Rápido en rectas"
+max_speed = 25.0
+cruise_speed = 18.0
+corner_speed = 7.0
+corner_slowdown = 1.0
+acceleration_gain = 0.3
+braking_gain = 0.5
+steering_gain = 0.85
+waypoint_radius = 2.5
+lane_offset = 1.0
+obstacle_lookahead = 11.0
+obstacle_steering = 0.88
+obstacle_speed = 5.0
+stuck_timeout = 2.2
+recovery_reverse_duration = 0.9
+max_recovery_attempts = 2
+paint_color = Color(0.12, 0.72, 0.37, 1)

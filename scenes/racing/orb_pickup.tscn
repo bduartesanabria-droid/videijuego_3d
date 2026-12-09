@@ -1,0 +1,81 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/racing/coin_pickup.gd" id="1_coin"]
+
+[sub_resource type="SphereShape3D" id="OrbPickupShape"]
+radius = 1.45
+
+[sub_resource type="SphereMesh" id="OrbMesh"]
+radius = 0.72
+height = 1.44
+radial_segments = 8
+rings = 4
+
+[sub_resource type="StandardMaterial3D" id="OrbMaterial"]
+albedo_color = Color(1, 0.67, 0.09, 1)
+metallic = 0.58
+roughness = 0.28
+emission_enabled = true
+emission = Color(0.55, 0.25, 0.025, 1)
+emission_energy_multiplier = 0.28
+
+[sub_resource type="SphereMesh" id="OrbCoreMesh"]
+radius = 0.36
+height = 0.72
+radial_segments = 6
+rings = 3
+
+[sub_resource type="StandardMaterial3D" id="OrbCoreMaterial"]
+albedo_color = Color(1, 0.9, 0.38, 1)
+metallic = 0.35
+roughness = 0.24
+emission_enabled = true
+emission = Color(0.8, 0.58, 0.12, 1)
+emission_energy_multiplier = 0.45
+
+[sub_resource type="ParticleProcessMaterial" id="PickupBurstMaterial"]
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 1.0
+initial_velocity_max = 3.2
+gravity = Vector3(0, -1.6, 0)
+scale_min = 0.07
+scale_max = 0.15
+color = Color(1, 0.76, 0.2, 1)
+
+[sub_resource type="SphereMesh" id="PickupSparkMesh"]
+radius = 0.1
+height = 0.2
+radial_segments = 5
+rings = 3
+
+[node name="OrbPickup" type="Area3D"]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("1_coin")
+hide_immediately_on_pickup = true
+pickup_effect_path = NodePath("PickupBurst")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("OrbPickupShape")
+
+[node name="VisualPivot" type="Node3D" parent="."]
+
+[node name="Orb" type="MeshInstance3D" parent="VisualPivot"]
+mesh = SubResource("OrbMesh")
+surface_material_override/0 = SubResource("OrbMaterial")
+
+[node name="Core" type="MeshInstance3D" parent="VisualPivot"]
+mesh = SubResource("OrbCoreMesh")
+surface_material_override/0 = SubResource("OrbCoreMaterial")
+
+[node name="PickupBurst" type="CPUParticles3D" parent="."]
+emitting = false
+amount = 18
+lifetime = 0.38
+one_shot = true
+explosiveness = 1.0
+local_coords = false
+mesh = SubResource("PickupSparkMesh")
+process_material = SubResource("PickupBurstMaterial")

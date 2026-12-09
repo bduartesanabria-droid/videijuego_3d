@@ -1,0 +1,162 @@
+[gd_scene load_steps=28 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/tracks/green_valley_route.tscn" id="1_route"]
+[ext_resource type="Script" path="res://scripts/tracks/green_valley_track_builder.gd" id="2_builder"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/low_poly_tree.tscn" id="3_tree"]
+[ext_resource type="PackedScene" path="res://scenes/vehicles/player_car.tscn" id="4_player"]
+[ext_resource type="PackedScene" path="res://scenes/cameras/vehicle_camera_rig.tscn" id="5_camera"]
+[ext_resource type="PackedScene" path="res://scenes/ai/rival_vehicle.tscn" id="6_rival"]
+[ext_resource type="Resource" path="res://resources/vehicles/rival_balanced.tres" id="7_balanced"]
+[ext_resource type="Resource" path="res://resources/vehicles/rival_aggressive.tres" id="8_aggressive"]
+[ext_resource type="Resource" path="res://resources/vehicles/rival_conservative.tres" id="9_conservative"]
+[ext_resource type="Resource" path="res://resources/vehicles/rival_straight_fast.tres" id="10_straight"]
+[ext_resource type="Resource" path="res://resources/vehicles/rival_careful_curves.tres" id="11_curves"]
+[ext_resource type="Script" path="res://scripts/racing/race_manager.gd" id="12_race_manager"]
+[ext_resource type="Script" path="res://scripts/racing/coin_field.gd" id="13_coin_field"]
+[ext_resource type="PackedScene" path="res://scenes/racing/orb_pickup.tscn" id="14_orb"]
+[ext_resource type="Resource" path="res://resources/tracks/green_valley_coin_layout.tres" id="15_coin_layout"]
+[ext_resource type="PackedScene" path="res://scenes/ui/race_hud.tscn" id="16_hud"]
+[ext_resource type="PackedScene" path="res://scenes/audio/race_audio.tscn" id="17_audio"]
+[ext_resource type="PackedScene" path="res://scenes/ui/audio_settings_panel.tscn" id="18_audio_settings"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/green_valley_pit_building.tscn" id="19_pits"]
+[ext_resource type="PackedScene" path="res://scenes/tracks/green_valley_track_sign.tscn" id="20_sign"]
+
+[sub_resource type="ProceduralSkyMaterial" id="GreenValleySkyMaterial"]
+sky_top_color = Color(0.13, 0.3, 0.43, 1)
+sky_horizon_color = Color(0.72, 0.82, 0.78, 1)
+ground_bottom_color = Color(0.15, 0.24, 0.18, 1)
+ground_horizon_color = Color(0.48, 0.59, 0.52, 1)
+sun_angle_max = 12.0
+
+[sub_resource type="Sky" id="GreenValleySky"]
+sky_material = SubResource("GreenValleySkyMaterial")
+
+[sub_resource type="Environment" id="GreenValleyEnvironment"]
+background_mode = 2
+sky = SubResource("GreenValleySky")
+ambient_light_source = 2
+ambient_light_color = Color(0.69, 0.77, 0.72, 1)
+ambient_light_energy = 0.62
+tonemap_mode = 2
+ssao_enabled = true
+ssao_radius = 1.2
+ssao_intensity = 1.4
+
+[sub_resource type="PlaneMesh" id="GreenValleyGroundMesh"]
+size = Vector2(700, 600)
+
+[sub_resource type="StandardMaterial3D" id="GreenValleyGrassMaterial"]
+albedo_color = Color(0.14, 0.33, 0.18, 1)
+roughness = 1.0
+
+[sub_resource type="BoxShape3D" id="GreenValleyGroundShape"]
+size = Vector3(700, 0.5, 600)
+
+[sub_resource type="PlaneMesh" id="PitLaneMesh"]
+size = Vector2(105, 9)
+
+[sub_resource type="StandardMaterial3D" id="PitLaneMaterial"]
+albedo_color = Color(0.22, 0.24, 0.23, 1)
+roughness = 0.96
+
+[node name="GreenValley" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("GreenValleyEnvironment")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.2, 0.43, 0.88, 0.1, -0.88, 0.46, 0.97, 0.19, 0.05, 0, 0, 0)
+light_color = Color(1, 0.94, 0.78, 1)
+light_energy = 1.2
+shadow_enabled = true
+
+[node name="Ground" type="StaticBody3D" parent="."]
+
+[node name="GroundMesh" type="MeshInstance3D" parent="Ground"]
+position = Vector3(0, -0.02, 0)
+mesh = SubResource("GreenValleyGroundMesh")
+surface_material_override/0 = SubResource("GreenValleyGrassMaterial")
+
+[node name="GroundCollision" type="CollisionShape3D" parent="Ground"]
+position = Vector3(0, -0.25, 0)
+shape = SubResource("GreenValleyGroundShape")
+
+[node name="PlayerCar" parent="." instance=ExtResource("4_player")]
+position = Vector3(0, 0, 90)
+
+[node name="VehicleCameraRig" parent="." instance=ExtResource("5_camera")]
+target_path = NodePath("../PlayerCar")
+
+[node name="Rivals" type="Node3D" parent="."]
+
+[node name="Waypoints" parent="Rivals" instance=ExtResource("1_route")]
+
+[node name="Rival1_Balanced" parent="Rivals" instance=ExtResource("6_rival")]
+position = Vector3(-12, 0, 90)
+profile = ExtResource("7_balanced")
+
+[node name="Rival2_Aggressive" parent="Rivals" instance=ExtResource("6_rival")]
+position = Vector3(-18, 0, 93)
+profile = ExtResource("8_aggressive")
+
+[node name="Rival3_Conservative" parent="Rivals" instance=ExtResource("6_rival")]
+position = Vector3(-24, 0, 89)
+profile = ExtResource("9_conservative")
+
+[node name="Rival4_StraightFast" parent="Rivals" instance=ExtResource("6_rival")]
+position = Vector3(-30, 0, 91)
+profile = ExtResource("10_straight")
+
+[node name="Rival5_CarefulCurves" parent="Rivals" instance=ExtResource("6_rival")]
+position = Vector3(-36, 0, 90)
+profile = ExtResource("11_curves")
+
+[node name="TrackBuilder" type="Node3D" parent="."]
+script = ExtResource("2_builder")
+route_path = NodePath("../Rivals/Waypoints")
+tree_scene = ExtResource("3_tree")
+
+[node name="PitLane" type="MeshInstance3D" parent="."]
+position = Vector3(-45, 0.012, 104)
+mesh = SubResource("PitLaneMesh")
+surface_material_override/0 = SubResource("PitLaneMaterial")
+
+[node name="PitBuilding" parent="." instance=ExtResource("19_pits")]
+position = Vector3(-45, 0, 126)
+
+[node name="StartSign" parent="." instance=ExtResource("20_sign")]
+position = Vector3(8, 0, 68)
+rotation = Vector3(0, 3.141593, 0)
+
+[node name="ChicaneSign" parent="." instance=ExtResource("20_sign")]
+position = Vector3(55, 0, 44)
+rotation = Vector3(0, 3.141593, 0)
+
+[node name="ForestSign" parent="." instance=ExtResource("20_sign")]
+position = Vector3(20, 0, -84)
+rotation = Vector3(0, 3.141593, 0)
+
+[node name="RaceManager" type="Node" parent="."]
+script = ExtResource("12_race_manager")
+route_path = NodePath("../Rivals/Waypoints")
+player_path = NodePath("../PlayerCar")
+coin_field_path = NodePath("../CoinField")
+laps_to_complete = 3
+countdown_duration = 3.0
+checkpoint_gate_width = 26.0
+checkpoint_validation_radius = 24.0
+race_reward_id = "green_valley"
+completion_bonus_coins = 15
+
+[node name="CoinField" type="Node3D" parent="."]
+script = ExtResource("13_coin_field")
+layout = ExtResource("15_coin_layout")
+coin_scene = ExtResource("14_orb")
+respawn_paid_coins = true
+
+[node name="RaceHUD" parent="." instance=ExtResource("16_hud")]
+
+[node name="RaceAudio" parent="." instance=ExtResource("17_audio")]
+player_path = NodePath("../PlayerCar")
+
+[node name="AudioSettingsPanel" parent="." instance=ExtResource("18_audio_settings")]

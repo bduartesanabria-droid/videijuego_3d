@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="RivalProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/vehicles/rival_profile.gd" id="1_profile"]
+
+[resource]
+script = ExtResource("1_profile")
+rival_name = "Conservador"
+max_speed = 20.0
+cruise_speed = 13.0
+corner_speed = 7.0
+corner_slowdown = 0.92
+acceleration_gain = 0.2
+braking_gain = 0.48
+steering_gain = 0.85
+waypoint_radius = 2.5
+lane_offset = -1.0
+obstacle_lookahead = 13.0
+obstacle_steering = 0.95
+obstacle_speed = 4.0
+stuck_timeout = 1.9
+recovery_reverse_duration = 1.0
+max_recovery_attempts = 3
+paint_color = Color(0.96, 0.68, 0.08, 1)

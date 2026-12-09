@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="RivalProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/vehicles/rival_profile.gd" id="1_profile"]
+
+[resource]
+script = ExtResource("1_profile")
+rival_name = "Cuidadoso en curvas"
+max_speed = 23.0
+cruise_speed = 16.0
+corner_speed = 6.0
+corner_slowdown = 1.0
+acceleration_gain = 0.23
+braking_gain = 0.52
+steering_gain = 1.0
+waypoint_radius = 2.5
+lane_offset = 0.0
+obstacle_lookahead = 14.0
+obstacle_steering = 1.0
+obstacle_speed = 3.5
+stuck_timeout = 2.0
+recovery_reverse_duration = 1.0
+max_recovery_attempts = 3
+paint_color = Color(0.58, 0.22, 0.78, 1)

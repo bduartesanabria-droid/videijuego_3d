@@ -1,0 +1,43 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/tracks/vehicle_test_track.tscn" id="1_base_track"]
+[ext_resource type="PackedScene" path="res://scenes/ai/waypoint_route.tscn" id="2_route"]
+[ext_resource type="PackedScene" path="res://scenes/ai/rival_vehicle.tscn" id="3_rival"]
+[ext_resource type="Resource" path="res://resources/vehicles/rival_balanced.tres" id="4_balanced"]
+[ext_resource type="Resource" path="res://resources/vehicles/rival_aggressive.tres" id="5_aggressive"]
+[ext_resource type="Resource" path="res://resources/vehicles/rival_conservative.tres" id="6_conservative"]
+[ext_resource type="Resource" path="res://resources/vehicles/rival_straight_fast.tres" id="7_straight"]
+[ext_resource type="Resource" path="res://resources/vehicles/rival_careful_curves.tres" id="8_curves"]
+
+[node name="AITestTrack" type="Node3D"]
+
+[node name="VehicleTestTrack" parent="." instance=ExtResource("1_base_track")]
+
+[node name="Rivals" type="Node3D" parent="."]
+
+[node name="Waypoints" parent="Rivals" instance=ExtResource("2_route")]
+
+[node name="Rival1_Balanced" parent="Rivals" instance=ExtResource("3_rival")]
+position = Vector3(-7, 0, 30)
+profile = ExtResource("4_balanced")
+starting_waypoint_index = 0
+
+[node name="Rival2_Aggressive" parent="Rivals" instance=ExtResource("3_rival")]
+position = Vector3(10, 0, -15)
+profile = ExtResource("5_aggressive")
+starting_waypoint_index = 3
+
+[node name="Rival3_Conservative" parent="Rivals" instance=ExtResource("3_rival")]
+position = Vector3(-6, 0, -36)
+profile = ExtResource("6_conservative")
+starting_waypoint_index = 7
+
+[node name="Rival4_StraightFast" parent="Rivals" instance=ExtResource("3_rival")]
+position = Vector3(-10, 0, -10)
+profile = ExtResource("7_straight")
+starting_waypoint_index = 9
+
+[node name="Rival5_CarefulCurves" parent="Rivals" instance=ExtResource("3_rival")]
+position = Vector3(-7, 0, 20)
+profile = ExtResource("8_curves")
+starting_waypoint_index = 11

@@ -1,0 +1,178 @@
+[gd_scene load_steps=26 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/tracks/neon_city_route.tscn" id="1_route"]
+[ext_resource type="Script" path="res://scripts/tracks/neon_city_track_builder.gd" id="2_builder"]
+[ext_resource type="PackedScene" path="res://scenes/vehicles/player_car.tscn" id="3_player"]
+[ext_resource type="PackedScene" path="res://scenes/cameras/vehicle_camera_rig.tscn" id="4_camera"]
+[ext_resource type="PackedScene" path="res://scenes/ai/rival_vehicle.tscn" id="5_rival"]
+[ext_resource type="Resource" path="res://resources/vehicles/rival_balanced.tres" id="6_balanced"]
+[ext_resource type="Resource" path="res://resources/vehicles/rival_aggressive.tres" id="7_aggressive"]
+[ext_resource type="Resource" path="res://resources/vehicles/rival_conservative.tres" id="8_conservative"]
+[ext_resource type="Resource" path="res://resources/vehicles/rival_straight_fast.tres" id="9_straight"]
+[ext_resource type="Resource" path="res://resources/vehicles/rival_careful_curves.tres" id="10_curves"]
+[ext_resource type="Script" path="res://scripts/racing/race_manager.gd" id="11_race_manager"]
+[ext_resource type="Script" path="res://scripts/racing/coin_field.gd" id="12_coin_field"]
+[ext_resource type="PackedScene" path="res://scenes/racing/orb_pickup.tscn" id="13_orb"]
+[ext_resource type="Resource" path="res://resources/tracks/neon_city_coin_layout.tres" id="14_coin_layout"]
+[ext_resource type="PackedScene" path="res://scenes/ui/race_hud.tscn" id="15_hud"]
+[ext_resource type="PackedScene" path="res://scenes/audio/race_audio.tscn" id="16_audio"]
+[ext_resource type="PackedScene" path="res://scenes/ui/audio_settings_panel.tscn" id="17_audio_settings"]
+
+[sub_resource type="ProceduralSkyMaterial" id="NeonCitySkyMaterial"]
+sky_top_color = Color(0.02, 0.03, 0.1, 1)
+sky_horizon_color = Color(0.16, 0.09, 0.3, 1)
+ground_bottom_color = Color(0.02, 0.02, 0.05, 1)
+ground_horizon_color = Color(0.1, 0.06, 0.18, 1)
+sun_angle_max = 18.0
+
+[sub_resource type="Sky" id="NeonCitySky"]
+sky_material = SubResource("NeonCitySkyMaterial")
+
+[sub_resource type="Environment" id="NeonCityEnvironment"]
+background_mode = 2
+sky = SubResource("NeonCitySky")
+ambient_light_source = 2
+ambient_light_color = Color(0.3, 0.34, 0.55, 1)
+ambient_light_energy = 0.55
+tonemap_mode = 2
+fog_enabled = true
+fog_light_color = Color(0.1, 0.1, 0.22, 1)
+fog_light_energy = 0.35
+fog_density = 0.0022
+
+[sub_resource type="PlaneMesh" id="NeonCityGroundMesh"]
+size = Vector2(900, 700)
+
+[sub_resource type="StandardMaterial3D" id="NeonCityGroundMaterial"]
+albedo_color = Color(0.028, 0.03, 0.048, 1)
+roughness = 0.95
+metallic = 0.08
+
+[sub_resource type="BoxShape3D" id="NeonCityGroundShape"]
+size = Vector3(900, 0.5, 700)
+
+[sub_resource type="BoxMesh" id="StartGantryBeamMesh"]
+size = Vector3(28, 1.2, 1.0)
+
+[sub_resource type="StandardMaterial3D" id="StartGantryBeamMaterial"]
+albedo_color = Color(0.04, 0.05, 0.08, 1)
+metallic = 0.65
+roughness = 0.35
+
+[sub_resource type="BoxMesh" id="StartGantryPostMesh"]
+size = Vector3(0.9, 7.0, 0.9)
+
+[sub_resource type="StandardMaterial3D" id="StartGantryNeonMaterial"]
+albedo_color = Color(1, 0.45, 0.08, 1)
+emission_enabled = true
+emission = Color(1, 0.42, 0.06, 1)
+emission_energy_multiplier = 1.4
+
+[node name="NeonCity" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("NeonCityEnvironment")
+
+[node name="Moon" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.34, 0.44, 0.83, 0.02, -0.88, 0.47, 0.94, 0.17, 0.29, 0, 0, 0)
+light_color = Color(0.55, 0.62, 0.95, 1)
+light_energy = 0.55
+shadow_enabled = true
+
+[node name="Ground" type="StaticBody3D" parent="."]
+position = Vector3(5, 0, 143)
+
+[node name="GroundMesh" type="MeshInstance3D" parent="Ground"]
+position = Vector3(0, -0.02, 0)
+mesh = SubResource("NeonCityGroundMesh")
+surface_material_override/0 = SubResource("NeonCityGroundMaterial")
+
+[node name="GroundCollision" type="CollisionShape3D" parent="Ground"]
+position = Vector3(0, -0.25, 0)
+shape = SubResource("NeonCityGroundShape")
+
+[node name="StartGantry" type="Node3D" parent="."]
+position = Vector3(0, 0, 0)
+
+[node name="Beam" type="MeshInstance3D" parent="StartGantry"]
+position = Vector3(0, 7.0, 0)
+mesh = SubResource("StartGantryBeamMesh")
+surface_material_override/0 = SubResource("StartGantryBeamMaterial")
+
+[node name="LeftPost" type="MeshInstance3D" parent="StartGantry"]
+position = Vector3(-13.5, 3.5, 0)
+mesh = SubResource("StartGantryPostMesh")
+surface_material_override/0 = SubResource("StartGantryBeamMaterial")
+
+[node name="RightPost" type="MeshInstance3D" parent="StartGantry"]
+position = Vector3(13.5, 3.5, 0)
+mesh = SubResource("StartGantryPostMesh")
+surface_material_override/0 = SubResource("StartGantryBeamMaterial")
+
+[node name="NeonTrim" type="MeshInstance3D" parent="StartGantry"]
+position = Vector3(0, 6.35, 0)
+mesh = SubResource("StartGantryBeamMesh")
+surface_material_override/0 = SubResource("StartGantryNeonMaterial")
+
+[node name="PlayerCar" parent="." instance=ExtResource("3_player")]
+position = Vector3(-5, 0, 0)
+
+[node name="VehicleCameraRig" parent="." instance=ExtResource("4_camera")]
+target_path = NodePath("../PlayerCar")
+
+[node name="Rivals" type="Node3D" parent="."]
+
+[node name="Waypoints" parent="Rivals" instance=ExtResource("1_route")]
+
+[node name="Rival1_Balanced" parent="Rivals" instance=ExtResource("5_rival")]
+position = Vector3(-11, 0, 0)
+profile = ExtResource("6_balanced")
+
+[node name="Rival2_Aggressive" parent="Rivals" instance=ExtResource("5_rival")]
+position = Vector3(-17, 0, 0)
+profile = ExtResource("7_aggressive")
+
+[node name="Rival3_Conservative" parent="Rivals" instance=ExtResource("5_rival")]
+position = Vector3(-23, 0, 0)
+profile = ExtResource("8_conservative")
+
+[node name="Rival4_StraightFast" parent="Rivals" instance=ExtResource("5_rival")]
+position = Vector3(-29, 0, 0)
+profile = ExtResource("9_straight")
+
+[node name="Rival5_CarefulCurves" parent="Rivals" instance=ExtResource("5_rival")]
+position = Vector3(-35, 0, 0)
+profile = ExtResource("10_curves")
+
+[node name="TrackBuilder" type="Node3D" parent="."]
+script = ExtResource("2_builder")
+route_path = NodePath("../Rivals/Waypoints")
+road_width = 22.0
+samples_per_waypoint = 6
+barrier_height = 1.1
+city_seed = 20261209
+
+[node name="RaceManager" type="Node" parent="."]
+script = ExtResource("11_race_manager")
+route_path = NodePath("../Rivals/Waypoints")
+player_path = NodePath("../PlayerCar")
+coin_field_path = NodePath("../CoinField")
+laps_to_complete = 3
+countdown_duration = 3.0
+checkpoint_gate_width = 26.0
+checkpoint_validation_radius = 24.0
+race_reward_id = "neon_city"
+completion_bonus_coins = 18
+
+[node name="CoinField" type="Node3D" parent="."]
+script = ExtResource("12_coin_field")
+layout = ExtResource("14_coin_layout")
+coin_scene = ExtResource("13_orb")
+respawn_paid_coins = true
+
+[node name="RaceHUD" parent="." instance=ExtResource("15_hud")]
+
+[node name="RaceAudio" parent="." instance=ExtResource("16_audio")]
+player_path = NodePath("../PlayerCar")
+
+[node name="AudioSettingsPanel" parent="." instance=ExtResource("17_audio_settings")]

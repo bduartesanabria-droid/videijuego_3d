@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="TrackDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/tracks/track_definition.gd" id="1_track"]
+
+[resource]
+script = ExtResource("1_track")
+id = "mountain_rush"
+display_name = "MOUNTAIN RUSH"
+subtitle = "ALTA MONTAÑA · DESNIVELES Y TÚNELES"
+description = "Ruta alpina exigente con cambios de rasante, horquillas técnicas, túneles excavados en roca y vistas panorámicas de cordillera Low Poly."
+difficulty = "Difícil"
+approx_distance = "~1.6 km / vuelta"
+laps = 3
+is_available = false
+scene_path = ""
+accent_color = Color(1.0, 0.62, 0.16, 1)
+secondary_color = Color(0.24, 0.14, 0.08, 1)
+environment_summary = "Carreteras de montaña con desniveles, curvas cerradas y túneles."
+features = PackedStringArray("Cambios de elevación y horquillas técnicas", "Túneles de roca y paisaje alpino Low Poly", "Trazado y geometría en desarrollo (Próximamente)")
+preview_style = "mountain_rush"
+sort_order = 3

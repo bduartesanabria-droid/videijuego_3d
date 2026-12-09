@@ -1,0 +1,64 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/vehicle_test_hud.gd" id="1_hud"]
+
+[sub_resource type="StyleBoxFlat" id="HudPanelStyle"]
+bg_color = Color(0.025, 0.045, 0.065, 0.88)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.95, 0.42, 0.12, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 12.0
+content_margin_top = 9.0
+content_margin_right = 12.0
+content_margin_bottom = 9.0
+
+[node name="VehicleTestHUD" type="CanvasLayer"]
+script = ExtResource("1_hud")
+
+[node name="Panel" type="PanelContainer" parent="."]
+offset_left = 18.0
+offset_top = 18.0
+offset_right = 390.0
+offset_bottom = 170.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("HudPanelStyle")
+
+[node name="Rows" type="VBoxContainer" parent="Panel"]
+theme_override_constants/separation = 3
+mouse_filter = 2
+
+[node name="Speed" type="Label" parent="Panel/Rows"]
+theme_override_colors/font_color = Color(1, 0.84, 0.56, 1)
+theme_override_font_sizes/font_size = 24
+text = "000 km/h"
+mouse_filter = 2
+
+[node name="Camera" type="Label" parent="Panel/Rows"]
+theme_override_colors/font_color = Color(0.75, 0.9, 1, 1)
+text = "CÁMARA: TERCERA PERSONA"
+mouse_filter = 2
+
+[node name="Focus" type="Label" parent="Panel/Rows"]
+theme_override_colors/font_color = Color(1, 0.78, 0.52, 1)
+text = "HAZ CLIC EN EL JUEGO SI EL TECLADO NO RESPONDE"
+mouse_filter = 2
+
+[node name="LastKey" type="Label" parent="Panel/Rows"]
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "TECLA RECIBIDA: —"
+mouse_filter = 2
+
+[node name="Help" type="Label" parent="."]
+offset_left = 18.0
+offset_top = 178.0
+offset_right = 680.0
+offset_bottom = 226.0
+theme_override_colors/font_color = Color(0.93, 0.95, 0.96, 1)
+text = "W/↑ Acelera   S/↓ Frena y reversa   A/D Gira\nESPACIO Derrape   C Cámara   R Recolocar"
+mouse_filter = 2

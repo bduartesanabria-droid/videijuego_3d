@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CoinLayout" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/racing/coin_layout.gd" id="1_layout"]
+
+[resource]
+script = ExtResource("1_layout")
+layout_id = "neon_city"
+coin_positions = PackedVector3Array(70.00, 1.35, 0.00, 139.76, 1.35, 2.79, 158.28, 1.35, 0.48, 171.15, 1.35, 12.69, 184.57, 1.35, 24.41, 189.24, 1.35, 41.32, 190.00, 1.35, 85.00, 197.20, 1.35, 145.00, 202.66, 1.35, 175.89, 188.60, 1.35, 205.00, 191.39, 1.35, 240.12, 183.30, 1.35, 265.00, 70.00, 1.35, 290.00, 35.00, 1.35, 287.20, -35.00, 1.35, 292.80, -70.00, 1.35, 288.60, -140.12, 2.15, 291.39, -148.68, 2.44, 289.24, -165.00, 3.02, 283.30, -180.76, 3.88, 263.82, -192.80, 4.75, 240.00, -188.60, 5.75, 180.00, -191.40, 7.55, 115.00, -190.00, 5.95, 50.00, -183.30, 4.42, 25.00, -170.53, 3.39, 13.99, -157.83, 2.37, 0.32, -140.00, 1.35, 1.40, -84.38, 1.35, 2.65, -28.00, 1.35, 0.00)
+coin_ids = PackedStringArray("downtown_01", "downtown_02", "downtown_03", "downtown_04", "downtown_05", "downtown_06", "boulevard_01", "boulevard_02", "boulevard_03", "boulevard_04", "boulevard_05", "boulevard_06", "tunnel_01", "tunnel_02", "tunnel_03", "tunnel_04", "tunnel_05", "tunnel_06", "skyway_01", "skyway_02", "skyway_03", "skyway_04", "skyway_05", "skyway_06", "industrial_01", "industrial_02", "industrial_03", "industrial_04", "industrial_05", "industrial_06")
+coin_values = PackedInt32Array(1, 2, 1, 3, 2, 1, 1, 2, 1, 3, 2, 1, 1, 2, 1, 3, 2, 1, 1, 2, 1, 3, 2, 1, 1, 2, 1, 3, 2, 1)
+coin_value = 1

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="CoinLayout" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/racing/coin_layout.gd" id="1_layout"]
+
+[resource]
+script = ExtResource("1_layout")
+layout_id = "race_test_track"
+coin_positions = PackedVector3Array(-10.0, 1.25, 0.0, -10.0, 1.25, -7.0, -10.0, 1.25, -14.0, -7.0, 1.25, -22.0, -4.0, 1.25, -24.0, 0.0, 1.25, -25.0, 4.0, 1.25, -24.0, 7.0, 1.25, -22.0, 10.0, 1.25, -14.0, 10.0, 1.25, -7.0, 10.0, 1.25, 0.0, 10.0, 1.25, 7.0, 10.0, 1.25, 14.0, 7.0, 1.25, 22.0, 4.0, 1.25, 24.0, 0.0, 1.25, 25.0, -4.0, 1.25, 24.0, -7.0, 1.25, 22.0, -10.0, 1.25, 14.0, -10.0, 1.25, 7.0)
+coin_ids = PackedStringArray("west_01", "west_02", "west_03", "southwest_01", "southwest_02", "south_01", "southeast_02", "southeast_01", "east_01", "east_02", "east_03", "east_04", "east_05", "northeast_01", "northeast_02", "north_01", "northwest_02", "northwest_01", "west_04", "west_05")
+coin_value = 1

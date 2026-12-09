@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="VehicleDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_definition.gd" id="1_vehicle"]
+
+[resource]
+script = ExtResource("1_vehicle")
+id = "apex_gt"
+display_name = "APEX GT-01"
+category = "Deportivo Arcade Low Poly"
+description = "Coupé deportivo de serie equipado con chasis equilibrado, alerón trasero y respuesta directa en derrape para circuitos rápidos y técnicos."
+scene_path = "res://scenes/vehicles/player_car.tscn"
+max_speed_kmh = 122
+speed_rating = 0.78
+acceleration_rating = 0.74
+handling_rating = 0.82
+accent_color = Color(0.82, 0.17, 0.075, 1)
+unlocked_by_default = true
+unlock_price_coins = 0
+sort_order = 1

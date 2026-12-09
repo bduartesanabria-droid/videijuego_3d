@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="TrackDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/tracks/track_definition.gd" id="1_track"]
+
+[resource]
+script = ExtResource("1_track")
+id = "neon_city"
+display_name = "NEON CITY"
+subtitle = "CIUDAD NOCTURNA · ESTILO FUTURISTA"
+description = "Asfalto nocturno rodeado de rascacielos, carteles luminosos y luces de neón. Combina rectas de alta velocidad con curvas urbanas cerradas, un túnel ciberpunk, un paso elevado y un sector industrial."
+difficulty = "Media"
+approx_distance = "~1.26 km / vuelta"
+laps = 3
+is_available = true
+scene_path = "res://scenes/racing/neon_city.tscn"
+accent_color = Color(0.08, 0.88, 1.0, 1)
+secondary_color = Color(0.12, 0.08, 0.28, 1)
+environment_summary = "Ciudad nocturna con rascacielos, túnel, paso elevado y neones."
+features = PackedStringArray("65 waypoints y cinco sectores urbanos (22 m de anchura)", "30 orbes de neón coleccionables con valores 1-3", "Túnel ciberpunk, paso elevado y paso inferior industrial")
+preview_style = "neon_city"
+sort_order = 2

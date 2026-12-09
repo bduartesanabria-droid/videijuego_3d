@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://tests/coin_system_smoke_test.gd" id="1_test"]
+[ext_resource type="PackedScene" path="res://scenes/racing/race_test_track.tscn" id="2_track"]
+
+[node name="CoinSystemSmokeTest" type="Node"]
+script = ExtResource("1_test")
+
+[node name="RaceTestTrack" parent="." instance=ExtResource("2_track")]
